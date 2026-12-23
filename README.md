@@ -1,5 +1,9 @@
 # 🏠 House Price Prediction Using Machine Learning
+**Live demo:** https://house-price-prediction-using-machine-k1x0.onrender.com/
 
+> Hosted on a free plan, so the first load can take about a minute.
+> The model currently trains on synthetic (generated) data.
+> 
 ## Overview
 
 A full-stack Machine Learning web application that predicts house prices using property features and a Random Forest Regression model.
