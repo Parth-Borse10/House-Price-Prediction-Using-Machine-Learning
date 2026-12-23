@@ -24,43 +24,9 @@ class HousePricePredictor:
         self.scaler = None
         self.is_trained = False
     
-    def generate_sample_data(self, n_samples=1000):
-        """Generate synthetic housing data for demonstration"""
-        np.random.seed(42)
-        
-        data = {
-            'bedrooms': np.random.randint(1, 8, n_samples),
-            'bathrooms': np.random.uniform(1, 4, n_samples),
-            'sqft_living': np.random.randint(500, 5000, n_samples),
-            'sqft_lot': np.random.randint(1000, 15000, n_samples),
-            'floors': np.random.choice([1, 1.5, 2, 2.5, 3], n_samples),
-            'waterfront': np.random.choice([0, 1], n_samples, p=[0.95, 0.05]),
-            'view': np.random.randint(0, 4, n_samples),
-            'condition': np.random.randint(1, 6, n_samples),
-            'grade': np.random.randint(1, 14, n_samples),
-            'sqft_above': np.random.randint(500, 4000, n_samples),
-            'sqft_basement': np.random.randint(0, 2000, n_samples),
-            'yr_built': np.random.randint(1900, 2020, n_samples),
-            'yr_renovated': np.random.randint(0, 2020, n_samples),
-            'zipcode': np.random.choice([98001, 98002, 98003, 98004, 98005], n_samples),
-            'lat': np.random.uniform(47.5, 47.8, n_samples),
-            'long': np.random.uniform(-122.5, -121.8, n_samples)
-        }
-        
-        # Generate price based on features with some noise
-        base_price = (
-            data['sqft_living'] * 200 +
-            data['bedrooms'] * 50000 +
-            data['bathrooms'] * 40000 +
-            data['grade'] * 10000 +
-            data['waterfront'] * 300000 +
-            data['view'] * 25000
-        )
-        
-        # Add noise and ensure minimum price
-        data['price'] = np.maximum(base_price + np.random.normal(0, 100000, n_samples), 50000)
-        
-        return pd.DataFrame(data)
+    def load_data(self):
+        """Load King County house sales data"""
+        return pd.read_csv('data/kc_house_data.csv')
     
     def train_model(self, df):
         """Train the Random Forest model"""
@@ -75,8 +41,8 @@ class HousePricePredictor:
         
         # Train Random Forest model
         self.model = RandomForestRegressor(
-            n_estimators=100,
-            max_depth=20,
+            n_estimators=50,
+            max_depth=15,
             random_state=42,
             n_jobs=-1
         )
@@ -111,7 +77,7 @@ class HousePricePredictor:
 
 # Initialize the predictor
 predictor = HousePricePredictor()
-predictor.train_model(predictor.generate_sample_data(1000))
+predictor.train_model(predictor.load_data())
 
 @app.route('/')
 def home():
@@ -121,8 +87,8 @@ def home():
 def train_model():
     """Train the machine learning model"""
     try:
-        # Generate sample data and train model
-        df = predictor.generate_sample_data(1000)
+        # Load the data and train the model
+        df = predictor.load_data()
         metrics = predictor.train_model(df)
         
         return jsonify({
@@ -210,4 +176,4 @@ def get_features():
     })
 
 if __name__ == '__main__':
-        app.run(host='0.0.0.0', port=5000)
+    app.run(host='0.0.0.0', port=5000)

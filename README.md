@@ -1,12 +1,25 @@
 # 🏠 House Price Prediction Using Machine Learning
+
 **Live demo:** https://house-price-prediction-using-machine-k1x0.onrender.com/
 
-> Hosted on a free plan, so the first load can take about a minute.
-> The model currently trains on synthetic (generated) data.
-> 
+> Hosted on a free plan, so the first load can take a few minutes.
+
 ## Overview
 
-A full-stack Machine Learning web application that predicts house prices using property features and a Random Forest Regression model.
+A full-stack Machine Learning web application that predicts house prices using property features and a Random Forest Regression model, trained on real house sales from King County, USA.
+
+## Dataset
+
+[House Sales in King County, USA](https://www.kaggle.com/datasets/harlfoxem/housesalesprediction): 21,613 sales from May 2014 to May 2015 (public domain).
+
+## Model Performance
+
+| Metric | Test Score |
+|---|---|
+| R² | 0.85 |
+| Mean Absolute Error | about $73,800 |
+
+Scores are from a 20% test split. The most important features are construction grade, living area and latitude.
 
 ## Features
 
@@ -19,14 +32,10 @@ A full-stack Machine Learning web application that predicts house prices using p
 
 ## Tech Stack
 
-* Python
-* Flask
-* Scikit-Learn
-* Pandas
-* NumPy
-* HTML
-* CSS
-* JavaScript
+* Python, Flask, Gunicorn
+* Scikit-Learn, Pandas, NumPy
+* HTML, CSS, JavaScript
+* Render (deployment)
 
 ## Installation
 
@@ -42,19 +51,19 @@ House-Price-Prediction-Using-Machine-Learning
 │
 ├── app.py
 ├── requirements.txt
+├── .python-version
 ├── README.md
-├── .gitignore
-│
+├── data
+│   └── kc_house_data.csv
+├── screenshots
 └── templates
     └── index.html
 ```
 
 ## Future Improvements
 
-* Real Housing Dataset
-* Cloud Deployment
 * Docker Support
-* Deep Learning Models
+* Compare with Gradient Boosting models
 
 ## Author
 
