@@ -111,6 +111,7 @@ class HousePricePredictor:
 
 # Initialize the predictor
 predictor = HousePricePredictor()
+predictor.train_model(predictor.generate_sample_data(1000))
 
 @app.route('/')
 def home():
@@ -209,4 +210,4 @@ def get_features():
     })
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+        app.run(host='0.0.0.0', port=5000)
