@@ -72,6 +72,11 @@ House-Price-Prediction-Using-Machine-Learning
 - R²: 0.849
 - MAE: about $73,848
 
+## Limitations
+
+- Trained only on King County data, so predictions don't apply to other regions.
+- Prices reflect the period of the dataset, not today's market.
+
 ## Author
 
 Parth Borse
