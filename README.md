@@ -65,6 +65,13 @@ House-Price-Prediction-Using-Machine-Learning
 * Docker Support
 * Compare with Gradient Boosting models
 
+## Model results
+
+- Data: King County (USA) house sales
+- Model: Random Forest (50 trees, max depth 15)
+- R²: 0.849
+- MAE: about $73,848
+
 ## Author
 
 Parth Borse
